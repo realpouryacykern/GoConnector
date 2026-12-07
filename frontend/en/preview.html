@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101329">
+  <meta name="description" content="GoConnector — File sharing over your local network">
+  <title>GoConnector — English Preview</title>
+  <link rel="stylesheet" href="style.css">
+  <script>window.GOCONNECTOR_DEMO = true;</script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar glass-panel" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="GoConnector home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+            <path d="M17.5 15.5 12 21a7 7 0 0 0 9.9 9.9l5.5-5.5M30.5 32.5 36 27a7 7 0 0 0-9.9-9.9l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="m18.5 29.5 11-11" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>GoConnector</strong><small>LOCAL FILE SPACE</small></span>
+      </a>
+
+      <div class="sidebar-caption">WORKSPACE</div>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#dashboard" data-section="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="#transfers" data-section="transfers">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13m0 0-4-4m4 4-4 4M17 17H4m0 0 4 4m-4-4 4-4"/></svg>
+          <span>Shared files</span><span class="nav-count" id="nav-transfer-count">0</span>
+        </a>
+        <a class="nav-link" href="#devices" data-section="devices">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="2"/><path d="M6 20h6m-3-6v6m8-11h4.5a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H17a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z"/></svg>
+          <span>Devices</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <section class="theme-box" aria-label="Choose interface color">
+        <div class="theme-heading"><span>ACCENT COLOR</span><span class="theme-current" id="current-theme-name">Purple</span></div>
+        <div class="theme-swatches">
+          <button class="theme-swatch" type="button" data-theme-choice="purple" aria-label="Purple theme" aria-pressed="true"><span></span></button>
+          <button class="theme-swatch" type="button" data-theme-choice="blue" aria-label="Blue theme" aria-pressed="false"><span></span></button>
+          <button class="theme-swatch" type="button" data-theme-choice="green" aria-label="Green theme" aria-pressed="false"><span></span></button>
+          <button class="theme-swatch" type="button" data-theme-choice="pink" aria-label="Pink theme" aria-pressed="false"><span></span></button>
+          <button class="theme-swatch" type="button" data-theme-choice="red" aria-label="Red theme" aria-pressed="false"><span></span></button>
+          <button class="theme-swatch" type="button" data-theme-choice="gray" aria-label="Gray theme" aria-pressed="false"><span></span></button>
+        </div>
+      </section>
+
+      <div class="sidebar-footer">
+        <span class="footer-dot"></span>
+        <span>LOCAL NETWORK CONNECTION</span>
+        <span class="version-label">v1.0</span>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark small"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17.5 15.5 12 21a7 7 0 0 0 9.9 9.9l5.5-5.5M30.5 32.5 36 27a7 7 0 0 0-9.9-9.9l-5.5 5.5M18.5 29.5l11-11" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></span>
+          <strong>GoConnector</strong>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="status-pill" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span>Checking connection...</span>
+        </div>
+        <a class="language-switch" href="/" lang="fa" aria-label="Switch to Persian">فارسی</a>
+        <button class="icon-button" id="help-button" type="button" aria-label="Help" title="Help">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.3-1.9 3M12 17.3h.01"/></svg>
+        </button>
+        <div class="user-chip">
+          <span class="user-avatar">GC</span>
+          <span class="user-label" id="header-client-name">My device</span>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR LOCAL NETWORK</div>
+          <h1>Shared <span>Space</span></h1>
+          <p>Move files between devices connected to your network.</p>
+        </div>
+        <div class="heading-decoration" aria-hidden="true">
+          <span class="decoration-ring ring-one"></span>
+          <span class="decoration-ring ring-two"></span>
+          <span class="decoration-core"><svg viewBox="0 0 48 48"><path d="M17.5 15.5 12 21a7 7 0 0 0 9.9 9.9l5.5-5.5M30.5 32.5 36 27a7 7 0 0 0-9.9-9.9l-5.5 5.5M18.5 29.5l11-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Transfer statistics">
+        <article class="stat-card glass-panel">
+          <div class="stat-icon sent-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+          <div class="stat-copy"><span>FILES UPLOADED</span><strong id="sent-stat">0 <small>files</small></strong></div>
+          <span class="stat-glow"></span>
+        </article>
+        <article class="stat-card glass-panel">
+          <div class="stat-icon received-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg></div>
+          <div class="stat-copy"><span>FILES DOWNLOADED</span><strong id="received-stat">0 <small>files</small></strong></div>
+          <span class="stat-glow"></span>
+        </article>
+        <article class="stat-card glass-panel">
+          <div class="stat-icon device-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="2"/><path d="M6 20h6m-3-6v6m8-11h4.5a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H17a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z"/></svg></div>
+          <div class="stat-copy"><span>ONLINE DEVICES</span><strong id="device-stat">0 <small>devices</small></strong></div>
+          <span class="stat-glow"></span>
+        </article>
+      </section>
+
+      <div class="dashboard-grid">
+        <div class="primary-column">
+          <section class="upload-panel glass-panel" aria-labelledby="upload-title">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">QUICK SHARE</span>
+                <h2 id="upload-title">Send files to your shared space</h2>
+              </div>
+              <span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            </div>
+
+            <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="Click to choose files or drop files here">
+              <div class="upload-orbit orbit-a"></div>
+              <div class="upload-orbit orbit-b"></div>
+              <div class="upload-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V8m0 0L14 18M24 8l10 10M8 29v8a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-8"/></svg></div>
+              <strong>Drop your files here</strong>
+              <span>or browse files from your device</span>
+              <button class="browse-button" id="browse-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8h16"/></svg> Browse files</button>
+              <input id="file-input" type="file" multiple hidden>
+            </div>
+
+            <div class="selected-files-wrap" id="selected-files-wrap" hidden>
+              <div class="selected-heading"><strong>Ready to upload</strong><div><span id="selected-count">0</span> files <i></i> <span id="total-size">0 B</span></div></div>
+              <div class="selected-files" id="selected-files"></div>
+              <div class="upload-actions">
+                <button class="text-button" id="clear-files" type="button">Clear selection</button>
+                <button class="primary-button" id="send-button" type="button" disabled>Upload to shared space <span>→</span></button>
+              </div>
+            </div>
+            <div class="connection-message" id="connection-message" aria-live="polite">Connecting to local server...</div>
+          </section>
+
+          <section class="transfer-panel glass-panel" id="transfers" aria-labelledby="transfer-title">
+            <div class="section-heading transfer-heading">
+              <div><span class="section-kicker">SHARED LIBRARY</span><h2 id="transfer-title">Shared files</h2></div>
+              <button class="refresh-button" id="refresh-transfers" type="button" aria-label="Refresh file list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5m-4-1a7 7 0 0 1 12-4l3 5M4 12l3 5a7 7 0 0 0 12-4"/></svg></button>
+            </div>
+            <div class="transfer-toolbar"><span>Files uploaded to this network</span><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="file-search" type="search" placeholder="Search files..." autocomplete="off"></label></div>
+            <div class="transfer-list" id="transfer-list" hidden></div>
+            <div class="empty-state" id="empty-transfers"><div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h3l2 2h6A2.5 2.5 0 0 1 20 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5Z"/><path d="M12 11v5m0-5-2 2m2-2 2 2"/></svg></div><strong>No files here yet</strong><span>Upload the first file to see it appear in this list.</span></div>
+          </section>
+        </div>
+
+        <aside class="secondary-column">
+          <section class="devices-panel glass-panel" id="devices" aria-labelledby="devices-title">
+            <div class="section-heading compact-heading"><div><span class="section-kicker">NETWORK CONNECTION</span><h2 id="devices-title">Devices</h2></div><button class="refresh-button" id="refresh-devices" type="button" aria-label="Refresh devices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5m-4-1a7 7 0 0 1 12-4l3 5M4 12l3 5a7 7 0 0 0 12-4"/></svg></button></div>
+            <div class="your-device">
+              <div class="device-avatar own-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+              <div class="device-info"><strong id="own-device-name">My device</strong><span>This device</span></div>
+              <span class="online-indicator" title="Online"></span>
+            </div>
+            <div class="device-divider"><span>OTHER DEVICES</span><span class="device-divider-line"></span></div>
+            <div class="connected-devices" id="connected-devices" hidden></div>
+            <div class="no-devices" id="no-devices"><div class="radar-icon"><span></span><i></i></div><strong>No other devices found</strong><span>Open this same address in another device’s browser.</span></div>
+            <button class="discover-button" id="discover-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4M11 8v6m-3-3h6"/></svg> Refresh device list</button>
+          </section>
+
+          <section class="device-name-panel glass-panel">
+            <div class="name-panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16v4Zm9-13 4 4"/></svg></div>
+            <div class="name-panel-copy"><strong>This device name</strong><span>Make it easier to identify this device</span></div>
+            <label class="device-name-field"><input id="device-name-input" type="text" maxlength="32" value="My device" aria-label="Device name"><button id="save-device-name" type="button">Save</button></label>
+          </section>
+
+          <section class="network-card glass-panel">
+            <div class="network-card-art" aria-hidden="true"><span class="network-node node-left"></span><span class="network-node node-right"></span><span class="network-node node-top"></span><span class="network-lines"></span><span class="network-main"><svg viewBox="0 0 48 48"><path d="M17.5 15.5 12 21a7 7 0 0 0 9.9 9.9l5.5-5.5M30.5 32.5 36 27a7 7 0 0 0-9.9-9.9l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span></div>
+            <strong>One network. Multiple devices.</strong>
+            <span>Every device can access the same shared space through a web browser.</span>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="page-footer"><span>GoConnector</span><span>Built for your local network</span><span class="footer-secure"><i></i> Shared within your network</span></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-mark">✓</span><span id="toast-message"></span><button id="toast-close" type="button" aria-label="Close notification">×</button></div>
+</body>
+</html>
