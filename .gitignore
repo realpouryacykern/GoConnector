@@ -1,0 +1,5 @@
+# Do not commit files shared through the local server.
+downloads/*
+!downloads/.gitkeep
+.goconnector-index.json
+.goconnector-index.json.tmp
